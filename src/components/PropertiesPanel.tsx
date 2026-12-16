@@ -2,7 +2,6 @@ import { useEditor } from '../store';
 import { isTextClip, isMediaClip, MediaAsset } from '../types';
 
 export default function PropertiesPanel() {
-  const selectedId = useEditor((s) => s.selectedId);
   const clip = useEditor((s) => s.clips.find((c) => c.id === s.selectedId));
   const assets = useEditor((s) => s.assets);
   const update = useEditor((s) => s.updateClip);
