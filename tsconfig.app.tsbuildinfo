@@ -1,1 +1,0 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/store.ts","./src/types.ts","./src/components/mediapanel.tsx","./src/components/preview.tsx","./src/components/propertiespanel.tsx","./src/components/timeline.tsx","./src/components/toolbar.tsx","./src/lib/engine.ts","./src/lib/engineref.ts","./src/lib/export.ts","./src/lib/media.ts","./src/lib/mp4.ts"],"version":"5.9.3"}
