@@ -39,12 +39,9 @@ Arquitetura:
    preview renderizando, sem erros de console.
 2. [x] `git init` + commits feitos (ver `git log`): MVP + fix + launch.json.
 3. [x] GitHub CLI (`gh` 2.106.1) instalado via winget.
-4. [ ] **PENDENTE (ação do usuário):** publicar no GitHub.
-   - Usuário roda uma vez, no terminal dele: `gh auth login` (interativo, escolher
-     GitHub.com → HTTPS → login no browser).
-   - Depois o Claude pode rodar:
-     `gh repo create VibeCut --public --source . --remote origin --push`
-   - Conta git local: email `mamateuzzz@gmail.com`.
+4. [x] **PUBLICADO no GitHub (público):**
+   https://github.com/kiwimatadordeonapintadaeno/VibeCut (branch `main`).
+   Conta: kiwimatadordeonapintadaeno. `gh` autenticado via PAT.
 
 ## 🗺️ Roadmap rumo à paridade com o CapCut (incrementos futuros, 1 commit cada)
 - [ ] Exportação **mp4 (H.264)** via `@ffmpeg/ffmpeg` (ffmpeg.wasm) — precisa de headers
