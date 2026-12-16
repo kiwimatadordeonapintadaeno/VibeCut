@@ -44,8 +44,11 @@ Arquitetura:
    Conta: kiwimatadordeonapintadaeno. `gh` autenticado via PAT.
 
 ## 🗺️ Roadmap rumo à paridade com o CapCut (incrementos futuros, 1 commit cada)
-- [ ] Exportação **mp4 (H.264)** via `@ffmpeg/ffmpeg` (ffmpeg.wasm) — precisa de headers
-      COOP/COEP no vite.config (crossOriginIsolated) para SharedArrayBuffer.
+- [x] Exportação **mp4 (H.264)** via `@ffmpeg/ffmpeg` (ffmpeg.wasm). Usei o core
+      **single-thread** (`@ffmpeg/core@0.12.10` do unpkg) → NÃO precisa de COOP/COEP.
+      `src/lib/mp4.ts` grava webm (MediaRecorder) e transcodifica p/ mp4. Toolbar tem
+      seletor mp4/webm + progresso. Testado webm fim-a-fim no preview; mp4 precisa de
+      internet na 1ª vez (baixa ~30MB do core) — não testável no preview sem rede.
 - [ ] Export determinístico frame-a-frame (hoje é em tempo real via MediaRecorder).
 - [ ] Múltiplas faixas de vídeo com composição/camadas + opacidade.
 - [ ] Transições (fade, slide, zoom) entre clipes.
@@ -66,6 +69,47 @@ Arquitetura:
 Fazer commits atômicos a cada item concluído. Mensagem no imperativo. Terminar
 mensagens de commit com:
 `Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>`
+
+## Próxima etapa pedida: UI fiel ao layout do CapCut (spec em texto)
+O usuário mandou um print do CapCut e pediu a UI "bem fiel" às MESMAS POSIÇÕES.
+Replicar o LAYOUT/estrutura, mantendo identidade VibeCut (sem logo/nome/ícones do
+CapCut — só a disposição). Layout observado (da esquerda p/ direita, cima p/ baixo):
+
+TOPO (barra fina):
+- Esquerda: logo + menu "Menu ▾".
+- Centro-esq: indicador "Auto saved: hh:mm:ss" com check.
+- Centro: nome do projeto.
+- Direita: ícone de layout ▾, botão "Shortcuts", botão "Export" (destaque/teal),
+  controles de janela.
+
+SEGUNDA LINHA (só sobre a coluna esquerda): abas ícone+rótulo, em linha:
+Import | Audio | Text | Stickers | Effects | Transitions | Filters | Adjustment.
+
+ÁREA CENTRAL — 3 COLUNAS:
+- Coluna ESQUERDA (conteúdo da aba ativa; ex. Effects): sub-cabeçalho "Video effects ▾",
+  sub-navegação vertical (Trending, Opening & closing, Lens, Nightclub, 2024, Light
+  Effect, Retro) e GRID de miniaturas (nome embaixo + ícone de download no canto).
+  Título de seção acima do grid ("Opening & closing").
+- Coluna CENTRO: cabeçalho "Player" (+ menu ☰ à direita). Preview do vídeo com alças de
+  seleção. Abaixo: timecode "atual / total" (formato HH:MM:SS:FF), play, e à direita
+  ícones de zoom/"Ratio"/fullscreen.
+- Coluna DIREITA: abas "Video | Animation | Adjustment"; sub-abas "Basic | Remove bg |
+  Mask | Retouch". Seção "Transform": Scale (slider + campo %), toggle "Uniform scale",
+  "Position" X/Y (campos numéricos com stepper), "Rotate" (campo + roda). Linha de ícones
+  de alinhamento embaixo.
+
+BARRA DE FERRAMENTAS (acima da timeline): seleção (ponteiro ▾), undo, redo, split
+(3 variantes), delete, duplicate, ..., mirror, rotate, crop; à direita: zoom −/+ e slider
+de zoom da timeline, ajustar à tela.
+
+TIMELINE: régua com timecodes (00:00, 00:05, 00:10...). Gutter à esquerda com controles
+da faixa (play, cadeado, olho, mute) e uma miniatura "Cover". Clipes como blocos com
+nome + duração.
+
+Sugestão de implementação: um novo layout em grid (CSS) com esses 5 blocos; componentes
+TopBar, TabRail, LeftPanel (por aba), Player, InspectorRight (Video/Animation/Adjustment),
+BottomToolbar, Timeline (já existe — adaptar visual). Manter a lógica/store atuais; é
+sobretudo reorganização visual + abas. NÃO commitar o print do CapCut no repo (direitos).
 
 ## Notas / decisões
 - Export MVP é `.webm` (MediaRecorder) por ser confiável sem headers especiais; mp4 fica
