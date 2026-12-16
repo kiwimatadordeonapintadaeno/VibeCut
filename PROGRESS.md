@@ -34,13 +34,17 @@ Arquitetura:
 - `src/App.tsx` — layout em grid + atalhos de teclado.
 
 ## ⏳ FALTA FAZER (nesta ordem) — próximos passos imediatos
-1. [ ] `npm install` e rodar `npm run dev` / `npm run build` para **validar que compila
-   e roda**. Corrigir erros de TS/runtime que aparecerem. (ERA O PRÓXIMO PASSO quando
-   este arquivo foi escrito.)
-2. [ ] `git init` + commit inicial (se ainda não feito) — **ver seção Git abaixo**.
-3. [ ] Instalar GitHub CLI (`gh`) — já instalado via winget nesta máquina.
-4. [ ] Publicar no GitHub: usuário precisa rodar `gh auth login` (uma vez, interativo).
-   Depois: `gh repo create VibeCut --public --source . --remote origin --push`.
+1. [x] `npm install` + `npm run build` validados (build OK, 55 módulos). App roda em
+   `npm run dev` (localhost:5173) e foi testado no navegador: UI, adicionar texto,
+   preview renderizando, sem erros de console.
+2. [x] `git init` + commits feitos (ver `git log`): MVP + fix + launch.json.
+3. [x] GitHub CLI (`gh` 2.106.1) instalado via winget.
+4. [ ] **PENDENTE (ação do usuário):** publicar no GitHub.
+   - Usuário roda uma vez, no terminal dele: `gh auth login` (interativo, escolher
+     GitHub.com → HTTPS → login no browser).
+   - Depois o Claude pode rodar:
+     `gh repo create VibeCut --public --source . --remote origin --push`
+   - Conta git local: email `mamateuzzz@gmail.com`.
 
 ## 🗺️ Roadmap rumo à paridade com o CapCut (incrementos futuros, 1 commit cada)
 - [ ] Exportação **mp4 (H.264)** via `@ffmpeg/ffmpeg` (ffmpeg.wasm) — precisa de headers
