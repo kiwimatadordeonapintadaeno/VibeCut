@@ -19,6 +19,16 @@ const TRACKS: Track[] = [
   { id: 'audio', kind: 'audio', name: 'Áudio' },
 ];
 
+export type LeftTab =
+  | 'import'
+  | 'audio'
+  | 'text'
+  | 'stickers'
+  | 'effects'
+  | 'transitions'
+  | 'filters'
+  | 'adjustment';
+
 interface EditorState {
   assets: MediaAsset[];
   clips: Clip[];
@@ -26,6 +36,9 @@ interface EditorState {
   currentTime: number;
   playing: boolean;
   selectedId: string | null;
+  activeTab: LeftTab;
+  projectName: string;
+  setActiveTab: (t: LeftTab) => void;
 
   // asset + clip creation
   addAsset: (asset: MediaAsset) => void;
@@ -61,6 +74,10 @@ export const useEditor = create<EditorState>((set, get) => ({
   currentTime: 0,
   playing: false,
   selectedId: null,
+  activeTab: 'import',
+  projectName: 'Projeto sem título',
+
+  setActiveTab: (t) => set({ activeTab: t }),
 
   addAsset: (asset) => set((s) => ({ assets: [...s.assets, asset] })),
 
