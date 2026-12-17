@@ -70,7 +70,15 @@ Fazer commits atômicos a cada item concluído. Mensagem no imperativo. Terminar
 mensagens de commit com:
 `Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>`
 
-## Próxima etapa pedida: UI fiel ao layout do CapCut (spec em texto)
+## UI fiel ao layout do CapCut — ✅ FEITO (feat/capcut-ui, merge na main)
+Implementado: TopBar, TabRail, LeftPanel (por aba), Player (header+preview+transporte,
+timecode HH:MM:SS:FF), Inspector (Vídeo/Animação/Ajuste + subtabs), BottomToolbar,
+layout em grid no App, CSS novo. Toolbar.tsx removido (lógica migrou p/ TopBar/BottomToolbar).
+Testado no navegador: layout fiel, adicionar texto + preview + propriedades OK, sem erros.
+Abas Importar e Texto funcionais; Áudio/Stickers/Efeitos/Transições/Filtros/Ajustes são
+placeholders ligados ao roadmap. Spec original do print abaixo (referência):
+
+### Spec do layout (referência textual — não commitar o print do CapCut)
 O usuário mandou um print do CapCut e pediu a UI "bem fiel" às MESMAS POSIÇÕES.
 Replicar o LAYOUT/estrutura, mantendo identidade VibeCut (sem logo/nome/ícones do
 CapCut — só a disposição). Layout observado (da esquerda p/ direita, cima p/ baixo):
